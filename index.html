@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f6f2" />
+    <meta
+      name="description"
+      content="A calm, focused workspace for capturing ideas and organizing notes."
+    />
+    <title>Notely — Your ideas, organized</title>
+    <link rel="preconnect" href="https://cdn.tailwindcss.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ink: "#212521",
+              canvas: "#F7F6F2",
+              paper: "#FEFDF9",
+              sage: {
+                50: "#F2F5EF",
+                100: "#E6EDE1",
+                200: "#CFDCC7",
+                500: "#64805A",
+                600: "#536C4B",
+                700: "#415740",
+              },
+              peach: "#F2C7A5",
+              lavender: "#D8CDE8",
+            },
+            fontFamily: {
+              sans: ["DM Sans", "sans-serif"],
+              display: ["Manrope", "sans-serif"],
+            },
+            boxShadow: {
+              soft: "0 18px 50px rgba(33, 37, 33, 0.08)",
+              card: "0 8px 24px rgba(33, 37, 33, 0.06)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root { color-scheme: light; }
+      html { scroll-behavior: smooth; }
+      body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+      button, a, input, textarea { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+      .note-card { transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease; }
+      .note-card:hover { transform: translateY(-2px); }
+      .editor-content:empty::before { content: "Start writing your thoughts…"; color: #9ca39c; pointer-events: none; }
+      .editor-content { min-height: 320px; }
+      .editor-content h2 { font-family: Manrope, sans-serif; font-size: 1.25rem; font-weight: 700; margin: 1.25rem 0 0.5rem; }
+      .editor-content p { margin-bottom: 0.75rem; line-height: 1.75; }
+      .editor-content ul { list-style: disc; padding-left: 1.25rem; margin-bottom: 0.75rem; }
+      .editor-content li { margin-bottom: 0.35rem; }
+      .editor-content blockquote { border-left: 3px solid #cfdcc7; padding-left: 1rem; color: #536c4b; font-style: italic; }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-canvas font-sans text-ink">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
